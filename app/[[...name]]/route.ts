@@ -958,6 +958,11 @@ export async function GET(
     replaceImgUrl(`${jfBase}/2026/09/sample-luxury-01-new-23.jpg`, `${r2Base}/21-beach-bw-veil-closeup.webp`);
     replaceImgUrl(`${jfBase}/2026/09/sample-luxury-01-new-24.jpg`, `${r2Base}/22-beach-bw-playful.webp`);
     replaceImgUrl(`/images/wedding-gift.jpg`, `${r2Base}/07-gumuk-pasir-sunset.webp`);
+    const weddingGiftVideoUrl = "https://cdn.serastory.com/projects/monicayosua/prewed-video.mp4";
+    html = html.replace(
+      /<div class="elementor-element elementor-element-11a300a[\s\S]*?<\/figure><\/div><\/div><\/div><\/div><\/div>/,
+      `<div class="elementor-element elementor-element-11a300a inv-zoom-in elementor-widget" data-id="11a300a" data-element_type="widget" data-e-type="widget"><div class="elementor-widget-container"><video id="wedding-gift-video" src="${weddingGiftVideoUrl}" poster="${r2Base}/07-gumuk-pasir-sunset.webp" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px;"></video></div></div>`
+    );
     replaceImgUrl(`/images/live-stream.jpg`, `${r2Base}/19-gumuk-sunset-silhouette.webp`);
     replaceImgUrl(`/l01-assets/media/2025/02/thumbnail-luxury-01-1.jpg`, ogCoverPhoto);
     html = html.replace(
@@ -2299,6 +2304,42 @@ window.copyGiftText = function(text, btnElement, successText) {
     document.addEventListener("DOMContentLoaded", initCouplePeekAnimation);
   } else {
     initCouplePeekAnimation();
+  }
+
+  // Auto-play Wedding Gift video when visible on screen, auto-pause when scrolled off-screen
+  function initWeddingGiftVideo() {
+    var video = document.getElementById("wedding-gift-video");
+    if (!video || typeof video.play !== "function") return;
+    video.muted = true;
+    video.playsInline = true;
+
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var p = video.play();
+            if (p && typeof p.catch === "function") p.catch(function() {});
+          } else {
+            if (!video.paused) video.pause();
+          }
+        });
+      }, { threshold: 0.1 });
+      obs.observe(video);
+    } else {
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function() {});
+    }
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden && !video.paused) {
+        video.pause();
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWeddingGiftVideo);
+  } else {
+    initWeddingGiftVideo();
   }
 
   // Click anywhere on Our Moments photo (or top-left icon) for instant iOS-safe Fullscreen Lightbox
