@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import LayoutFrame from "./components/LayoutFrame";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -58,12 +59,7 @@ export default function RootLayout({
             `,
           }}
         />
-        <div className="min-h-screen w-full flex justify-center items-center bg-[#1c1a19] sm:py-6">
-          {/* Mobile frame container matching the.invisimple.id/l01 (max-width: 450px) */}
-          <main className="w-full max-w-[450px] min-h-screen bg-[#FAF8F5] relative shadow-2xl overflow-x-hidden border-x border-[#33312f]/40 sm:rounded-2xl">
-            {children}
-          </main>
-        </div>
+        <LayoutFrame>{children}</LayoutFrame>
       </body>
     </html>
   );
