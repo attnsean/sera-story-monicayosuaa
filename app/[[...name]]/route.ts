@@ -961,7 +961,7 @@ export async function GET(
     const weddingGiftVideoUrl = "https://cdn.serastory.com/projects/monicayosua/prewed-video.mp4";
     html = html.replace(
       /<div class="elementor-element elementor-element-11a300a[\s\S]*?<\/figure><\/div><\/div><\/div><\/div><\/div>/,
-      `<div class="elementor-element elementor-element-11a300a inv-zoom-in elementor-widget" data-id="11a300a" data-element_type="widget" data-e-type="widget"><div class="elementor-widget-container"><video id="wedding-gift-video" src="${weddingGiftVideoUrl}" poster="${r2Base}/07-gumuk-pasir-sunset.webp" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px;"></video></div></div>`
+      `<div class="elementor-element elementor-element-11a300a inv-zoom-in elementor-widget" data-id="11a300a" data-element_type="widget" data-e-type="widget"><div class="elementor-widget-container"><video id="wedding-gift-video" src="${weddingGiftVideoUrl}" poster="${r2Base}/07-gumuk-pasir-sunset.webp" controls controlsList="nodownload" loop playsinline preload="metadata" style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px;"></video></div></div>`
     );
     replaceImgUrl(`/images/live-stream.jpg`, `${r2Base}/19-gumuk-sunset-silhouette.webp`);
     replaceImgUrl(`/l01-assets/media/2025/02/thumbnail-luxury-01-1.jpg`, ogCoverPhoto);
@@ -2306,19 +2306,114 @@ window.copyGiftText = function(text, btnElement, successText) {
     initCouplePeekAnimation();
   }
 
-  // Auto-play Wedding Gift video when visible on screen, auto-pause when scrolled off-screen
+  // Auto-play Wedding Gift video with sound (pauses background music) and auto-pause when scrolled off-screen (resumes background music)
   function initWeddingGiftVideo() {
     var video = document.getElementById("wedding-gift-video");
     if (!video || typeof video.play !== "function") return;
-    video.muted = true;
     video.playsInline = true;
+
+    var isVideoInView = false;
+    var isUnlocking = false;
+    var pausedByVideo = false;
+
+    function pauseBgMusicForVideo() {
+      var songEl = document.getElementById("song");
+      if (songEl && !songEl.paused) {
+        pausedByVideo = true;
+        songEl.pause();
+        if (typeof window.audioInactive === "function") window.audioInactive();
+      }
+    }
+
+    function resumeBgMusicAfterVideo() {
+      if (!pausedByVideo || document.hidden) return;
+      var songEl = document.getElementById("song");
+      pausedByVideo = false;
+      if (songEl) {
+        songEl.muted = false;
+        songEl.volume = 1;
+        var p = songEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(function() {
+            if (typeof window.audioActive === "function") window.audioActive();
+          }).catch(function() {});
+        } else {
+          if (typeof window.audioActive === "function") window.audioActive();
+        }
+      }
+    }
+
+    function playVideoWithAudioFallback() {
+      video.muted = false;
+      video.volume = 1;
+      var p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(function() {
+          if (!video.muted) pauseBgMusicForVideo();
+        }).catch(function() {
+          video.muted = true;
+          var pMuted = video.play();
+          if (pMuted && typeof pMuted.catch === "function") pMuted.catch(function() {});
+        });
+      } else {
+        if (!video.muted) pauseBgMusicForVideo();
+      }
+    }
+
+    // Unlock video audio on "Buka Undangan" click so mobile browsers allow unmuted autoplay on scroll
+    var openBtn = document.getElementById("btn_open");
+    if (openBtn) {
+      openBtn.addEventListener("click", function() {
+        if (isVideoInView) return;
+        isUnlocking = true;
+        video.muted = false;
+        video.volume = 1;
+        var p = video.play();
+        if (p && typeof p.then === "function") {
+          p.then(function() {
+            if (!isVideoInView) video.pause();
+            isUnlocking = false;
+          }).catch(function() {
+            isUnlocking = false;
+          });
+        } else {
+          if (!isVideoInView) video.pause();
+          isUnlocking = false;
+        }
+      }, true);
+    }
+
+    video.addEventListener("play", function() {
+      if (isUnlocking) return;
+      if (!video.muted) {
+        pauseBgMusicForVideo();
+      }
+    });
+
+    video.addEventListener("volumechange", function() {
+      if (isUnlocking || video.paused) return;
+      if (!video.muted) {
+        pauseBgMusicForVideo();
+      } else {
+        resumeBgMusicAfterVideo();
+      }
+    });
+
+    video.addEventListener("pause", function() {
+      if (isUnlocking) return;
+      resumeBgMusicAfterVideo();
+    });
+
+    video.addEventListener("ended", function() {
+      resumeBgMusicAfterVideo();
+    });
 
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
+          isVideoInView = entry.isIntersecting;
           if (entry.isIntersecting) {
-            var p = video.play();
-            if (p && typeof p.catch === "function") p.catch(function() {});
+            playVideoWithAudioFallback();
           } else {
             if (!video.paused) video.pause();
           }
@@ -2326,13 +2421,15 @@ window.copyGiftText = function(text, btnElement, successText) {
       }, { threshold: 0.1 });
       obs.observe(video);
     } else {
-      var p = video.play();
-      if (p && typeof p.catch === "function") p.catch(function() {});
+      isVideoInView = true;
+      playVideoWithAudioFallback();
     }
 
     document.addEventListener("visibilitychange", function() {
       if (document.hidden && !video.paused) {
         video.pause();
+      } else if (!document.hidden && isVideoInView && video.paused) {
+        playVideoWithAudioFallback();
       }
     });
   }
