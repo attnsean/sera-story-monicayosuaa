@@ -31,7 +31,7 @@ export default function CoupleSection({
     order: "Putri Pertama dari",
     father: "Bapak Hendra Gunawan",
     mother: "Ibu Hj. Nurhayati",
-    photoUrl: "/images/bride-photo.jpg",
+    photoUrl: "https://cdn.serastory.com/shared-assets/f0b71c0d835c-bride-photo.jpg",
     instagram: "nabilasyakira",
   },
   groom = {
@@ -40,7 +40,7 @@ export default function CoupleSection({
     order: "Putra Pertama dari",
     father: "Bapak Ir. Bambang Pratama, M.Sc.",
     mother: "Ibu Dra. Hj. Ratna Sari",
-    photoUrl: "/images/groom-photo.jpg",
+    photoUrl: "https://cdn.serastory.com/shared-assets/f530c061d67d-groom-photo.jpg",
     instagram: "rayhanpratama",
   },
 }: CoupleSectionProps) {
@@ -77,7 +77,7 @@ export default function CoupleSection({
       >
         <div className="relative w-48 h-64 rounded-t-full rounded-b-2xl overflow-hidden shadow-inner mb-5 border-2 border-[#C2A676]/30">
           <Image
-            src={bride.photoUrl || "/images/bride-photo.jpg"}
+            src={bride.photoUrl || "https://cdn.serastory.com/shared-assets/f0b71c0d835c-bride-photo.jpg"}
             alt={bride.fullName}
             fill
             className="object-cover object-top hover:scale-105 transition-transform duration-700"
@@ -123,7 +123,7 @@ export default function CoupleSection({
       >
         <div className="relative w-48 h-64 rounded-t-full rounded-b-2xl overflow-hidden shadow-inner mb-5 border-2 border-[#C2A676]/30">
           <Image
-            src={groom.photoUrl || "/images/groom-photo.jpg"}
+            src={groom.photoUrl || "https://cdn.serastory.com/shared-assets/f530c061d67d-groom-photo.jpg"}
             alt={groom.fullName}
             fill
             className="object-cover object-top hover:scale-105 transition-transform duration-700"

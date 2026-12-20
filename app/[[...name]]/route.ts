@@ -2633,7 +2633,7 @@ window.copyGiftText = function(text, btnElement, successText) {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600",
     },
   });
 }

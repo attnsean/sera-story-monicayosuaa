@@ -32,7 +32,7 @@ export default function MainInvitation({
   brideFullName = "Nabila Syakira, S.E., M.B.A.",
   groomFullName = "Rayhan Pratama, S.T., M.M.",
   weddingDate = "28 . 12 . 2027",
-  musicUrl = "/audio/song.mp3",
+  musicUrl = "https://cdn.serastory.com/shared-assets/aba298fb93d4-song.mp3",
 }: MainInvitationProps) {
   const [isUnlocked, setIsUnlocked] = useState(false);
 
@@ -77,7 +77,7 @@ export default function MainInvitation({
             order: "Putri Pertama dari",
             father: "Bapak Abdul Rozak",
             mother: "Ibu Adelia Marni",
-            photoUrl: "/images/bride-photo.jpg",
+            photoUrl: "https://cdn.serastory.com/shared-assets/f0b71c0d835c-bride-photo.jpg",
             instagram: "putricantika",
           }}
           groom={{
@@ -86,7 +86,7 @@ export default function MainInvitation({
             order: "Putra Pertama dari",
             father: "Bapak Deni Bastian",
             mother: "Ibu Aisha Dania",
-            photoUrl: "/images/groom-photo.jpg",
+            photoUrl: "https://cdn.serastory.com/shared-assets/f530c061d67d-groom-photo.jpg",
             instagram: "andikapratama",
           }}
         />

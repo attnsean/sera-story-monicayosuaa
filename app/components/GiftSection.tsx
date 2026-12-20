@@ -42,7 +42,7 @@ export default function GiftSection() {
         >
           <div className="h-7 w-20 relative">
             <Image
-              src="/images/bca.png"
+              src="https://cdn.serastory.com/shared-assets/5404ef698c1a-bca.png"
               alt="BCA"
               fill
               className="object-contain"
@@ -71,7 +71,7 @@ export default function GiftSection() {
         >
           <div className="h-7 w-20 relative">
             <Image
-              src="/images/bri.png"
+              src="https://cdn.serastory.com/shared-assets/51f354158d01-bri.png"
               alt="BRI"
               fill
               className="object-contain"

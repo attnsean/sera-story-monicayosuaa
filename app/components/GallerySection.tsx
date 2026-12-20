@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function GallerySection() {
   const images = [
-    "/images/gallery-1.jpg",
-    "/images/gallery-2.jpg",
-    "/images/gallery-3.jpg",
-    "/images/gallery-4.jpg",
-    "/images/gallery-5.jpg",
+    "https://cdn.serastory.com/shared-assets/9f170c51242d-gallery-1.jpg",
+    "https://cdn.serastory.com/shared-assets/4f6b1c364da9-gallery-2.jpg",
+    "https://cdn.serastory.com/shared-assets/74e61b94474b-gallery-3.jpg",
+    "https://cdn.serastory.com/shared-assets/a811ce560476-gallery-4.jpg",
+    "https://cdn.serastory.com/shared-assets/62419009693a-gallery-5.jpg",
   ];
 
   const [activeIdx, setActiveIdx] = useState<number | null>(null);

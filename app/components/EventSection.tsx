@@ -48,7 +48,7 @@ export default function EventSection({
       {/* Background graphic */}
       <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
         <Image
-          src="/images/event-bg.jpg"
+          src="https://cdn.serastory.com/shared-assets/cf8da47bd93d-event-bg.jpg"
           alt="Event Background"
           fill
           className="object-cover"

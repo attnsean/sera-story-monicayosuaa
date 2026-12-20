@@ -36,7 +36,7 @@ export default function CoverModal({
             {/* Background photo with subtle luxury dark overlay */}
             <div className="absolute inset-0 z-0">
               <Image
-                src="/images/cover-bg.jpg"
+                src="https://cdn.serastory.com/shared-assets/82f86d1d09d9-cover-bg.jpg"
                 alt="Cover Background"
                 fill
                 priority
@@ -48,7 +48,7 @@ export default function CoverModal({
             {/* Tree shadow overlay on cover */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.18] animate-tree-sway z-[1]">
               <Image
-                src="/images/tree-shadow.png"
+                src="https://cdn.serastory.com/shared-assets/9a199ccb0286-tree-shadow.png"
                 alt="Shadow"
                 fill
                 className="object-cover"

@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/((?!api|dashboard|seed|_next).*)',
+        headers: [
+          { key: 'Vercel-CDN-Cache-Control', value: 'public, s-maxage=300, stale-while-revalidate=3600' },
+        ],
+      },
+      {
         source: '/:path*',
         headers: [
           { key: 'x-vercel-skip-toolbar', value: '1' },

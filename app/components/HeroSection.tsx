@@ -19,7 +19,7 @@ export default function HeroSection({
       {/* Background Photo */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero-couple.jpg"
+          src="https://cdn.serastory.com/shared-assets/55a22161b317-hero-couple.jpg"
           alt="Hero Couple"
           fill
           priority

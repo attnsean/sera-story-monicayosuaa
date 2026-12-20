@@ -6,7 +6,7 @@ interface AudioPlayerProps {
   autoPlay?: boolean;
 }
 
-export default function AudioPlayer({ musicUrl = "/audio/song.mp3", autoPlay = false }: AudioPlayerProps) {
+export default function AudioPlayer({ musicUrl = "https://cdn.serastory.com/shared-assets/aba298fb93d4-song.mp3", autoPlay = false }: AudioPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 

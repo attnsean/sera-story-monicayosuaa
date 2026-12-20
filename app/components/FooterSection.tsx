@@ -23,7 +23,7 @@ export default function FooterSection({
         className="relative w-48 h-64 rounded-t-full rounded-b-2xl overflow-hidden shadow-md border-2 border-[#C2A676]/30 mb-2"
       >
         <Image
-          src="/images/closing-photo.jpg"
+          src="https://cdn.serastory.com/shared-assets/89e79096caac-closing-photo.jpg"
           alt="Closing Couple"
           fill
           className="object-cover object-top"
